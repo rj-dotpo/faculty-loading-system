@@ -1,0 +1,15 @@
+<%- include('../partials-header', { title, user }) %>
+<h3>MSK Group Management</h3>
+<form method="POST" action="/admin/msk-groups" class="row g-2 mb-3">
+  <div class="col-md-3"><input name="name" class="form-control" placeholder="MSK group name" required></div>
+  <div class="col-md-3"><select name="barangay_id" class="form-select" required><option value="">Select Barangay</option><% barangays.forEach(b=> { %><option value="<%= b.id %>"><%= b.name %></option><% }) %></select></div>
+  <div class="col-md-3"><select name="leader_user_id" class="form-select"><option value="">Assign Leader (optional)</option><% leaders.forEach(l=> { %><option value="<%= l.id %>"><%= l.full_name %></option><% }) %></select></div>
+  <div class="col-md-2"><button class="btn btn-primary w-100">Add Group</button></div>
+</form>
+<table class="table table-striped">
+  <tr><th>MSK Group</th><th>Barangay</th><th>Assigned Leader</th></tr>
+  <% groups.forEach(g=> { %>
+    <tr><td><%= g.name %></td><td><%= g.barangay_name %></td><td><%= g.leader_name || 'Not assigned' %></td></tr>
+  <% }) %>
+</table>
+<%- include('../partials-footer') %>

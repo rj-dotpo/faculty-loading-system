@@ -1,0 +1,24 @@
+<%- include('../partials-header', { title, user }) %>
+<h3>Barangay Management</h3>
+<form method="POST" action="/admin/barangays" class="row g-2 mb-3">
+  <div class="col-md-6"><input name="name" class="form-control" placeholder="Barangay name" required></div>
+  <div class="col-md-2"><button class="btn btn-primary w-100">Add</button></div>
+</form>
+<table class="table table-bordered">
+  <tr><th>Name</th><th width="300">Actions</th></tr>
+  <% barangays.forEach(b => { %>
+    <tr>
+      <td><%= b.name %></td>
+      <td>
+        <form method="POST" action="/admin/barangays/<%= b.id %>/update" class="d-inline-flex gap-1">
+          <input name="name" value="<%= b.name %>" class="form-control form-control-sm">
+          <button class="btn btn-sm btn-warning">Update</button>
+        </form>
+        <form method="POST" action="/admin/barangays/<%= b.id %>/delete" class="d-inline">
+          <button class="btn btn-sm btn-danger">Delete</button>
+        </form>
+      </td>
+    </tr>
+  <% }) %>
+</table>
+<%- include('../partials-footer') %>

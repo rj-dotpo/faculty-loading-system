@@ -1,0 +1,26 @@
+<%- include('partials-header', { title, user }) %>
+<div class="row g-3 mb-3">
+  <div class="col-md-4">
+    <div class="card text-bg-success">
+      <div class="card-body">
+        <h5>Total Baptized Catholics</h5>
+        <h2><%= total %></h2>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="row g-3">
+  <div class="col-md-6"><div class="card"><div class="card-body"><h5>Per Barangay</h5><canvas id="barangayChart"></canvas></div></div></div>
+  <div class="col-md-6"><div class="card"><div class="card-body"><h5>Per MSK Group</h5><canvas id="mskChart"></canvas></div></div></div>
+</div>
+<script>
+  new Chart(document.getElementById('barangayChart'), {
+    type: 'bar',
+    data: { labels: <%- JSON.stringify(perBarangay.map(r => r.label)) %>, datasets: [{ label: 'Baptized', data: <%- JSON.stringify(perBarangay.map(r => r.value)) %>, backgroundColor: '#0d6efd' }] }
+  });
+  new Chart(document.getElementById('mskChart'), {
+    type: 'pie',
+    data: { labels: <%- JSON.stringify(perMsk.map(r => r.label)) %>, datasets: [{ data: <%- JSON.stringify(perMsk.map(r => r.value)) %>, backgroundColor: ['#198754','#0dcaf0','#ffc107','#dc3545','#6f42c1','#fd7e14','#20c997'] }] }
+  });
+</script>
+<%- include('partials-footer') %>
