@@ -1,0 +1,15 @@
+<%- include('../partials-header', { title, user }) %>
+<h3>Register Baptized Member</h3>
+<form method="POST" action="/encoder/members" class="row g-3">
+  <div class="col-md-6"><label class="form-label">Full Name</label><input name="full_name" class="form-control" required></div>
+  <div class="col-md-3"><label class="form-label">Date of Birth</label><input type="date" name="date_of_birth" class="form-control" required></div>
+  <div class="col-md-3"><label class="form-label">Date of Baptism</label><input type="date" name="date_of_baptism" class="form-control" required></div>
+  <div class="col-md-6"><label class="form-label">Baptism Location</label><input name="baptism_location" class="form-control" required></div>
+  <div class="col-md-3"><label class="form-label">Father's Name</label><input name="father_name" class="form-control" required></div>
+  <div class="col-md-3"><label class="form-label">Mother's Name</label><input name="mother_name" class="form-control" required></div>
+  <div class="col-md-6"><label class="form-label">Address</label><input name="address" class="form-control" required></div>
+  <div class="col-md-3"><label class="form-label">Barangay</label><select name="barangay_id" class="form-select" required><option value="">Select</option><% barangays.forEach(b=> { %><option value="<%= b.id %>"><%= b.name %></option><% }) %></select></div>
+  <div class="col-md-3"><label class="form-label">MSK Group</label><select name="msk_group_id" class="form-select" required><option value="">Select</option><% groups.forEach(g=> { %><option value="<%= g.id %>"><%= g.name %></option><% }) %></select></div>
+  <div class="col-12"><button class="btn btn-primary">Save Baptized Member</button></div>
+</form>
+<%- include('../partials-footer') %>

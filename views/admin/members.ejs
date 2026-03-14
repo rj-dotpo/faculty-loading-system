@@ -1,0 +1,16 @@
+<%- include('../partials-header', { title, user }) %>
+<h3>All Baptized Members</h3>
+<table class="table table-sm table-striped">
+  <tr><th>Name</th><th>DOB</th><th>Baptism Date</th><th>Barangay</th><th>MSK</th><th>Address</th></tr>
+  <% members.forEach(m => { %>
+    <tr>
+      <td><%= m.full_name %></td>
+      <td><%= m.date_of_birth ? m.date_of_birth.toISOString().slice(0,10) : '' %></td>
+      <td><%= m.date_of_baptism ? m.date_of_baptism.toISOString().slice(0,10) : '' %></td>
+      <td><%= m.barangay_name %></td>
+      <td><%= m.msk_name %></td>
+      <td><%= m.address %></td>
+    </tr>
+  <% }) %>
+</table>
+<%- include('../partials-footer') %>

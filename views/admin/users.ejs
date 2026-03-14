@@ -1,0 +1,15 @@
+<%- include('../partials-header', { title, user }) %>
+<h3>User Account Management</h3>
+<form method="POST" action="/admin/users" class="row g-2 mb-3">
+  <div class="col-md-2"><input name="full_name" class="form-control" placeholder="Full name" required></div>
+  <div class="col-md-2"><input name="username" class="form-control" placeholder="Username" required></div>
+  <div class="col-md-2"><input type="password" name="password" class="form-control" placeholder="Password" required></div>
+  <div class="col-md-2"><select name="role" class="form-select" required><option value="admin">Admin</option><option value="encoder">Encoder</option></select></div>
+  <div class="col-md-2"><select name="msk_group_id" class="form-select"><option value="">MSK assignment</option><% groups.forEach(g => { %><option value="<%= g.id %>"><%= g.name %></option><% }) %></select></div>
+  <div class="col-md-2"><button class="btn btn-primary w-100">Create User</button></div>
+</form>
+<table class="table table-bordered">
+  <tr><th>Name</th><th>Username</th><th>Role</th><th>Assigned MSK</th></tr>
+  <% users.forEach(u => { %><tr><td><%= u.full_name %></td><td><%= u.username %></td><td><%= u.role %></td><td><%= u.msk_name || '-' %></td></tr><% }) %>
+</table>
+<%- include('../partials-footer') %>

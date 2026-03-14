@@ -1,0 +1,21 @@
+<%- include('../partials-header', { title, user }) %>
+<h3>Reports and Analytics</h3>
+<div class="mb-3 d-flex gap-2">
+  <a href="/reports/excel" class="btn btn-success">Export Excel</a>
+  <a href="/reports/pdf" class="btn btn-danger">Export PDF</a>
+</div>
+<div class="row">
+  <div class="col-md-6">
+    <h5>Baptized per Barangay</h5>
+    <table class="table table-bordered"><tr><th>Barangay</th><th>Total</th></tr>
+      <% perBarangay.forEach(r => { %><tr><td><%= r.barangay %></td><td><%= r.total %></td></tr><% }) %>
+    </table>
+  </div>
+  <div class="col-md-6">
+    <h5>Baptized per MSK</h5>
+    <table class="table table-bordered"><tr><th>Barangay</th><th>MSK</th><th>Total</th></tr>
+      <% perMsk.forEach(r => { %><tr><td><%= r.barangay %></td><td><%= r.msk %></td><td><%= r.total %></td></tr><% }) %>
+    </table>
+  </div>
+</div>
+<%- include('../partials-footer') %>

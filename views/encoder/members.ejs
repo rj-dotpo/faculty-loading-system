@@ -1,0 +1,22 @@
+<%- include('../partials-header', { title, user }) %>
+<h3>Baptized Members Records</h3>
+<form method="GET" action="/encoder/members" class="row g-2 mb-3">
+  <div class="col-md-3"><input class="form-control" name="search" placeholder="Search by name" value="<%= filters.search %>"></div>
+  <div class="col-md-2"><select class="form-select" name="barangay"><option value="">All Barangays</option><% barangays.forEach(b=> { %><option value="<%= b.id %>" <%= filters.barangay==b.id ? 'selected' : '' %>><%= b.name %></option><% }) %></select></div>
+  <div class="col-md-2"><select class="form-select" name="msk"><option value="">All MSK</option><% groups.forEach(g=> { %><option value="<%= g.id %>" <%= filters.msk==g.id ? 'selected' : '' %>><%= g.name %></option><% }) %></select></div>
+  <div class="col-md-2"><input class="form-control" type="number" name="year" placeholder="Year" value="<%= filters.year %>"></div>
+  <div class="col-md-2"><button class="btn btn-outline-primary w-100">Filter</button></div>
+</form>
+<table class="table table-striped table-sm">
+  <tr><th>Name</th><th>Baptism Date</th><th>Barangay</th><th>MSK</th><th>Parents</th></tr>
+  <% members.forEach(m => { %>
+    <tr>
+      <td><%= m.full_name %></td>
+      <td><%= m.date_of_baptism ? m.date_of_baptism.toISOString().slice(0,10) : '' %></td>
+      <td><%= m.barangay_name %></td>
+      <td><%= m.msk_name %></td>
+      <td><%= m.father_name %> & <%= m.mother_name %></td>
+    </tr>
+  <% }) %>
+</table>
+<%- include('../partials-footer') %>
